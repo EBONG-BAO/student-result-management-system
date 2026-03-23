@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Detail - SRMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      aside, header, .no-print { display: none !important; }
+      .ml-64 { margin-left: 0 !important; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+<aside class="fixed inset-y-0 left-0 w-64 bg-gray-900 text-white flex flex-col z-50 no-print">
+  <div class="p-4 border-b border-gray-700">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/></svg></div>
+      <div><h1 class="text-sm font-bold text-white leading-tight">SRMS</h1><p class="text-xs text-gray-400 leading-tight">Result Management</p></div>
+    </div>
+  </div>
+  <nav class="flex-1 p-3 space-y-0.5 overflow-y-auto">
+    <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Dashboard</a>
+    <a href="students.html" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-blue-700 text-white text-sm font-medium"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>Students</a>
+    <a href="student-add.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>Register Student</a>
+    <a href="colleges.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>Colleges</a>
+    <a href="programs.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>Programs</a>
+    <a href="subjects.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>Subjects</a>
+    <a href="teachers.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Teachers</a>
+    <a href="results-entry.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>Results Entry</a>
+    <a href="results.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>View Results</a>
+    <a href="reports.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>Reports</a>
+    <a href="settings.html" id="settingsLink" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Settings</a>
+  </nav>
+  <div class="p-3 border-t border-gray-700">
+    <button onclick="logout()" class="w-full text-left text-sm text-gray-400 hover:text-white transition flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-800">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+      Sign Out
+    </button>
+  </div>
+</aside>
+
+<div class="ml-64 min-h-screen bg-gray-50">
+  <header class="bg-white shadow-sm px-6 py-4 flex items-center justify-between sticky top-0 z-40 no-print">
+    <div class="flex items-center gap-2 text-sm text-gray-500">
+      <a href="students.html" class="hover:text-blue-600">Students</a>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      <span class="text-gray-800 font-medium" id="breadcrumbName">Loading...</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="window.print()" class="px-3 py-1.5 border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50 transition flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+        Print Transcript
+      </button>
+      <span class="text-sm font-medium text-gray-700" id="userDisplay"></span>
+      <div class="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold" id="userAvatar">U</div>
+    </div>
+  </header>
+
+  <main class="p-6 space-y-6" id="mainContent">
+    <div class="flex items-center justify-center py-20">
+      <div class="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+  const API_BASE = 'http://localhost:3000/api';
+  let activeTab = 'transcript';
+
+  function getToken() { return localStorage.getItem('srms_token'); }
+  function getUser() { return JSON.parse(localStorage.getItem('srms_user') || 'null'); }
+  function logout() { localStorage.removeItem('srms_token'); localStorage.removeItem('srms_user'); window.location.href = 'login.html'; }
+  function fmt(d) { return d ? new Date(d).toLocaleDateString('en-GB', {year:'numeric',month:'short',day:'numeric'}) : '—'; }
+
+  async function apiGet(path) {
+    const token = getToken();
+    const res = await fetch(API_BASE + path, { headers: { 'Authorization': 'Bearer ' + token } });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Request failed');
+    return json.data !== undefined ? json.data : json;
+  }
+
+  function gradeBadge(grade) {
+    const m = { 'A+':'bg-green-100 text-green-800','A':'bg-green-100 text-green-800','B':'bg-blue-100 text-blue-800','C':'bg-yellow-100 text-yellow-800','D':'bg-orange-100 text-orange-800','F':'bg-red-100 text-red-800' };
+    return `<span class="px-2 py-0.5 text-xs font-medium rounded-full ${m[grade]||'bg-gray-100 text-gray-700'}">${grade||'—'}</span>`;
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    ['transcript','summary'].forEach(t => {
+      const btn = document.getElementById('tab-'+t);
+      if (!btn) return;
+      btn.className = `px-4 py-3 text-sm font-medium border-b-2 -mb-px transition ${t===tab?'border-blue-600 text-blue-600':'border-transparent text-gray-500 hover:text-gray-700'}`;
+    });
+    document.getElementById('tab-transcript-content').classList.toggle('hidden', tab !== 'transcript');
+    document.getElementById('tab-summary-content').classList.toggle('hidden', tab !== 'summary');
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    if (!getToken()) { window.location.href = 'login.html'; return; }
+    const user = getUser();
+    document.getElementById('userDisplay').textContent = user?.full_name || user?.username || 'User';
+    document.getElementById('userAvatar').textContent = (user?.full_name || user?.username || 'U')[0].toUpperCase();
+    if (user?.role !== 'admin') { const sl = document.getElementById('settingsLink'); if (sl) sl.style.display = 'none'; }
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    if (!id) { window.location.href = 'students.html'; return; }
+
+    try {
+      const [studentData, transcriptData] = await Promise.all([
+        apiGet('/students/' + id),
+        apiGet('/results/transcript/' + id).catch(() => null)
+      ]);
+
+      const s = studentData.student || studentData;
+      document.getElementById('breadcrumbName').textContent = s.full_name || 'Student';
+      document.title = (s.full_name || 'Student') + ' - SRMS';
+
+      // API returns { student, semesters: [{semester, sgpa, results:[...]}] }
+      const semesterGroups = (transcriptData && transcriptData.semesters) ? transcriptData.semesters : [];
+
+      // Build semesterMap: { semNumber: {sgpa, results:[...]} }
+      const semesterMap = {};
+      semesterGroups.forEach(sg => {
+        semesterMap[sg.semester] = { sgpa: sg.sgpa, results: sg.results || [] };
+      });
+
+      // Flat results for overall stats
+      const flatResults = semesterGroups.flatMap(sg => sg.results || []);
+
+      // Calculate overall stats
+      let totalSubjects = 0, passCount = 0, failCount = 0, totalWeighted = 0, totalCredits = 0;
+      flatResults.forEach(r => {
+        totalSubjects++;
+        const status = (r.status || '').toLowerCase();
+        if (status === 'pass') passCount++;
+        else if (status === 'fail') failCount++;
+        const credits = r.credit_hours || r.credits || 1;
+        const marks = r.marks_obtained || r.marks || 0;
+        const max = r.max_marks || 100;
+        totalWeighted += (marks / max) * 10 * credits; // grade points scale
+        totalCredits += credits;
+      });
+      const cgpa = totalCredits > 0 ? (totalWeighted / totalCredits).toFixed(2) : '—';
+
+      document.getElementById('mainContent').innerHTML = `
+        <!-- Profile Card -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+          <div class="flex items-start gap-5">
+            <div class="w-16 h-16 bg-blue-600 rounded-xl flex items-center justify-center text-white text-2xl font-bold flex-shrink-0">${(s.full_name||'?')[0].toUpperCase()}</div>
+            <div class="flex-1">
+              <h2 class="text-xl font-bold text-gray-800">${s.full_name || '—'}</h2>
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <span class="text-sm font-mono text-blue-600 bg-blue-50 px-2 py-0.5 rounded">${s.enrollment_no || s.enrollment || '—'}</span>
+                <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-green-100 text-green-800">${s.status || 'active'}</span>
+              </div>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                <div><p class="text-xs text-gray-400">College</p><p class="text-sm text-gray-700 mt-0.5">${s.college_name || s.college || '—'}</p></div>
+                <div><p class="text-xs text-gray-400">Program</p><p class="text-sm text-gray-700 mt-0.5">${s.program_name || s.program || '—'}</p></div>
+                <div><p class="text-xs text-gray-400">Semester</p><p class="text-sm text-gray-700 mt-0.5">${s.current_semester || s.semester || '—'}</p></div>
+                <div><p class="text-xs text-gray-400">Batch</p><p class="text-sm text-gray-700 mt-0.5">${s.batch || '—'}</p></div>
+              </div>
+            </div>
+            <a href="student-add.html?id=${s.id}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition no-print">Edit</a>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+          <div class="border-b border-gray-100 px-6">
+            <div class="flex gap-1">
+              <button onclick="switchTab('transcript')" id="tab-transcript" class="px-4 py-3 text-sm font-medium border-b-2 border-blue-600 text-blue-600 -mb-px transition">Transcript</button>
+              <button onclick="switchTab('summary')" id="tab-summary" class="px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 -mb-px transition">Result Summary</button>
+            </div>
+          </div>
+
+          <!-- Transcript Tab -->
+          <div id="tab-transcript-content" class="p-6">
+            ${Object.keys(semesterMap).length === 0 ? '<p class="text-center text-gray-400 py-8">No transcript data available</p>' :
+              Object.entries(semesterMap).sort((a,b) => Number(a[0]) - Number(b[0])).map(([sem, semData]) => {
+                const results = semData.results || [];
+                const sgpa = semData.sgpa !== undefined ? semData.sgpa : '—';
+                return `
+                  <div class="mb-8">
+                    <h4 class="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
+                      <span class="px-2 py-0.5 bg-blue-600 text-white rounded text-xs">Sem ${sem}</span>
+                      Semester ${sem}
+                    </h4>
+                    <div class="overflow-x-auto">
+                      <table class="w-full text-sm border border-gray-100 rounded-lg overflow-hidden">
+                        <thead><tr class="bg-gray-50 border-b border-gray-100">
+                          <th class="text-left text-xs font-semibold text-gray-500 px-4 py-2">Subject</th>
+                          <th class="text-left text-xs font-semibold text-gray-500 px-4 py-2">Code</th>
+                          <th class="text-left text-xs font-semibold text-gray-500 px-4 py-2">Marks / Max</th>
+                          <th class="text-left text-xs font-semibold text-gray-500 px-4 py-2">Grade</th>
+                          <th class="text-left text-xs font-semibold text-gray-500 px-4 py-2">Status</th>
+                          <th class="text-left text-xs font-semibold text-gray-500 px-4 py-2">Credits</th>
+                        </tr></thead>
+                        <tbody>
+                          ${results.map(r => `<tr class="border-b border-gray-50 hover:bg-gray-50">
+                            <td class="px-4 py-2.5 text-gray-800">${r.subject_name||r.subject||'—'}</td>
+                            <td class="px-4 py-2.5 font-mono text-gray-500 text-xs">${r.subject_code||r.code||'—'}</td>
+                            <td class="px-4 py-2.5 text-gray-700">${r.marks_obtained??r.marks??'—'} / ${r.max_marks||100}</td>
+                            <td class="px-4 py-2.5">${gradeBadge(r.grade)}</td>
+                            <td class="px-4 py-2.5"><span class="px-2 py-0.5 text-xs font-medium rounded-full ${(r.status||'').toLowerCase()==='pass'?'bg-green-100 text-green-800':'bg-red-100 text-red-800'}">${r.status||'—'}</span></td>
+                            <td class="px-4 py-2.5 text-gray-600">${r.credit_hours||r.credits||1}</td>
+                          </tr>`).join('')}
+                        </tbody>
+                        <tfoot><tr class="bg-blue-50 border-t border-blue-100">
+                          <td colspan="5" class="px-4 py-2 text-sm font-semibold text-blue-700 text-right">SGPA:</td>
+                          <td class="px-4 py-2 text-sm font-bold text-blue-700">${sgpa}</td>
+                        </tr></tfoot>
+                      </table>
+                    </div>
+                  </div>
+                `;
+              }).join('')
+            }
+          </div>
+
+          <!-- Summary Tab -->
+          <div id="tab-summary-content" class="p-6 hidden">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+              <div class="bg-blue-50 rounded-xl p-4 text-center">
+                <p class="text-2xl font-bold text-blue-600">${cgpa}</p>
+                <p class="text-xs text-gray-500 mt-1">Overall CGPA</p>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-4 text-center">
+                <p class="text-2xl font-bold text-gray-700">${totalSubjects}</p>
+                <p class="text-xs text-gray-500 mt-1">Total Subjects</p>
+              </div>
+              <div class="bg-green-50 rounded-xl p-4 text-center">
+                <p class="text-2xl font-bold text-green-600">${passCount}</p>
+                <p class="text-xs text-gray-500 mt-1">Passed</p>
+              </div>
+              <div class="bg-red-50 rounded-xl p-4 text-center">
+                <p class="text-2xl font-bold text-red-600">${failCount}</p>
+                <p class="text-xs text-gray-500 mt-1">Failed</p>
+              </div>
+            </div>
+            ${totalSubjects > 0 ? `
+              <div class="bg-gray-50 rounded-xl p-4">
+                <p class="text-sm font-medium text-gray-700 mb-2">Pass Rate</p>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                  <div class="bg-blue-600 h-2.5 rounded-full" style="width: ${Math.round(passCount/totalSubjects*100)}%"></div>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">${Math.round(passCount/totalSubjects*100)}% of ${totalSubjects} subjects passed</p>
+              </div>
+            ` : '<p class="text-center text-gray-400 py-8">No result data available</p>'}
+          </div>
+        </div>
+      `;
+    } catch(e) {
+      document.getElementById('mainContent').innerHTML = `<div class="text-center py-20 text-red-500">Failed to load student: ${e.message}</div>`;
+    }
+  });
+</script>
+</body>
+</html>

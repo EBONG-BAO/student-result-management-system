@@ -1,0 +1,7 @@
+node_modules/
+backend/srms.db
+backend/uploads/
+*.db
+.env
+report.pdf
+presentation.pptx

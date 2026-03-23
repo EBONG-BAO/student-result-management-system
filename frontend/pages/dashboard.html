@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SRMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50">
+
+<!-- Sidebar -->
+<aside class="fixed inset-y-0 left-0 w-64 bg-gray-900 text-white flex flex-col z-50">
+  <div class="p-4 border-b border-gray-700">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/></svg>
+      </div>
+      <div>
+        <h1 class="text-sm font-bold text-white leading-tight">SRMS</h1>
+        <p class="text-xs text-gray-400 leading-tight">Result Management</p>
+      </div>
+    </div>
+  </div>
+  <nav class="flex-1 p-3 space-y-0.5 overflow-y-auto">
+    <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-blue-700 text-white text-sm font-medium">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      Dashboard
+    </a>
+    <a href="students.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      Students
+    </a>
+    <a href="student-add.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+      Register Student
+    </a>
+    <a href="colleges.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+      Colleges
+    </a>
+    <a href="programs.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      Programs
+    </a>
+    <a href="subjects.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      Subjects
+    </a>
+    <a href="teachers.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      Teachers
+    </a>
+    <a href="results-entry.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+      Results Entry
+    </a>
+    <a href="results.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      View Results
+    </a>
+    <a href="reports.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+      Reports
+    </a>
+    <a href="settings.html" id="settingsLink" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      Settings
+    </a>
+  </nav>
+  <div class="p-3 border-t border-gray-700">
+    <button onclick="logout()" class="w-full text-left text-sm text-gray-400 hover:text-white transition flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-800">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+      Sign Out
+    </button>
+  </div>
+</aside>
+
+<!-- Main -->
+<div class="ml-64 min-h-screen bg-gray-50">
+  <header class="bg-white shadow-sm px-6 py-4 flex items-center justify-between sticky top-0 z-40">
+    <h2 class="text-xl font-semibold text-gray-800">Dashboard</h2>
+    <div class="flex items-center gap-3">
+      <div class="text-right">
+        <span class="block text-sm font-medium text-gray-700" id="userDisplay"></span>
+        <span class="block text-xs text-gray-400 capitalize" id="roleDisplay"></span>
+      </div>
+      <div class="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold" id="userAvatar">U</div>
+    </div>
+  </header>
+
+  <main class="p-6 space-y-6">
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4" id="kpiCards">
+      <div class="col-span-2 md:col-span-5 flex items-center justify-center py-8">
+        <div class="w-6 h-6 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    </div>
+
+    <!-- Chart + Top Students -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+        <h3 class="text-base font-semibold text-gray-800 mb-4">Students by College</h3>
+        <div class="h-64 relative">
+          <canvas id="collegeChart"></canvas>
+          <div id="chartPlaceholder" class="absolute inset-0 flex items-center justify-center text-gray-400 text-sm hidden">No data available</div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+        <h3 class="text-base font-semibold text-gray-800 mb-4">Top 5 Students</h3>
+        <div id="topStudents" class="space-y-3">
+          <div class="flex items-center justify-center py-8"><div class="w-5 h-5 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Results -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+        <h3 class="text-base font-semibold text-gray-800">Recent Results</h3>
+        <a href="results.html" class="text-sm text-blue-600 hover:text-blue-700 font-medium">View All</a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead>
+            <tr class="border-b border-gray-100 bg-gray-50">
+              <th class="text-left text-xs font-semibold text-gray-500 uppercase tracking-wide px-6 py-3">Student</th>
+              <th class="text-left text-xs font-semibold text-gray-500 uppercase tracking-wide px-6 py-3">Subject</th>
+              <th class="text-left text-xs font-semibold text-gray-500 uppercase tracking-wide px-6 py-3">Marks</th>
+              <th class="text-left text-xs font-semibold text-gray-500 uppercase tracking-wide px-6 py-3">Grade</th>
+              <th class="text-left text-xs font-semibold text-gray-500 uppercase tracking-wide px-6 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="recentResults">
+            <tr><td colspan="5" class="px-6 py-12 text-center"><div class="flex items-center justify-center"><div class="w-6 h-6 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  const API_BASE = 'http://localhost:3000/api';
+  function getToken() { return localStorage.getItem('srms_token'); }
+  function getUser() { return JSON.parse(localStorage.getItem('srms_user') || 'null'); }
+  function logout() { localStorage.removeItem('srms_token'); localStorage.removeItem('srms_user'); window.location.href = 'login.html'; }
+
+  async function apiGet(path) {
+    const token = getToken();
+    const res = await fetch(API_BASE + path, { headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' } });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Request failed');
+    return json.data !== undefined ? json.data : json;
+  }
+
+  function gradeBadge(grade) {
+    const map = { 'A+': 'bg-green-100 text-green-800', 'A': 'bg-green-100 text-green-800', 'B': 'bg-blue-100 text-blue-800', 'C': 'bg-yellow-100 text-yellow-800', 'D': 'bg-orange-100 text-orange-800', 'F': 'bg-red-100 text-red-800' };
+    const cls = map[grade] || 'bg-gray-100 text-gray-700';
+    return `<span class="px-2 py-0.5 text-xs font-medium rounded-full ${cls}">${grade || '—'}</span>`;
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    if (!getToken()) { window.location.href = 'login.html'; return; }
+    const user = getUser();
+    document.getElementById('userDisplay').textContent = user?.full_name || user?.username || 'User';
+    document.getElementById('roleDisplay').textContent = user?.role || '';
+    document.getElementById('userAvatar').textContent = (user?.full_name || user?.username || 'U')[0].toUpperCase();
+
+    if (user?.role !== 'admin') {
+      const sl = document.getElementById('settingsLink');
+      if (sl) sl.style.display = 'none';
+    }
+
+    try {
+      const data = await apiGet('/dashboard');
+
+      const kpiDefs = [
+        { label: 'Total Students', value: data.total_students ?? data.totalStudents, bg: 'bg-blue-100', text: 'text-blue-600' },
+        { label: 'Total Teachers', value: data.total_teachers ?? data.totalTeachers, bg: 'bg-green-100', text: 'text-green-600' },
+        { label: 'Total Subjects', value: data.total_subjects ?? data.totalSubjects, bg: 'bg-purple-100', text: 'text-purple-600' },
+        { label: 'Total Colleges', value: data.total_colleges ?? data.totalColleges, bg: 'bg-orange-100', text: 'text-orange-600' },
+        { label: 'Pass Rate', value: (data.pass_rate ?? data.passRate) != null ? (data.pass_rate ?? data.passRate) + '%' : null, bg: 'bg-teal-100', text: 'text-teal-600' },
+      ];
+
+      document.getElementById('kpiCards').innerHTML = kpiDefs.map(k => `
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+          <div class="w-9 h-9 ${k.bg} rounded-lg flex items-center justify-center mb-3">
+            <svg class="w-4 h-4 ${k.text}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <p class="text-2xl font-bold text-gray-800">${k.value ?? '—'}</p>
+          <p class="text-xs text-gray-400 mt-1">${k.label}</p>
+        </div>
+      `).join('');
+
+      // College chart
+      const colleges = data.college_distribution || data.collegeDistribution || data.colleges_data || [];
+      if (colleges.length > 0) {
+        new Chart(document.getElementById('collegeChart').getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: colleges.map(c => c.name || c.college_name || c.label || 'Unknown'),
+            datasets: [{ label: 'Students', data: colleges.map(c => c.student_count || c.count || c.students || 0), backgroundColor: 'rgba(59,130,246,0.7)', borderColor: 'rgba(59,130,246,1)', borderWidth: 1, borderRadius: 6 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#f3f4f6' }, ticks: { font: { size: 11 } } }, x: { grid: { display: false }, ticks: { font: { size: 11 } } } } }
+        });
+      } else {
+        document.getElementById('chartPlaceholder').classList.remove('hidden');
+      }
+
+      // Top students
+      const tops = data.top_students || data.topStudents || [];
+      document.getElementById('topStudents').innerHTML = tops.length > 0 ? tops.slice(0, 5).map((s, i) => `
+        <a href="student-detail.html?id=${s.id}" class="flex items-center gap-3 hover:bg-gray-50 rounded-lg p-1 -mx-1 transition">
+          <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 ${i===0?'bg-yellow-400 text-yellow-900':i===1?'bg-gray-300 text-gray-700':i===2?'bg-orange-300 text-orange-900':'bg-blue-100 text-blue-700'}">${i+1}</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium text-gray-800 truncate">${s.full_name || s.name || '—'}</p>
+            <p class="text-xs text-gray-400 truncate">${s.enrollment_no || s.enrollment || ''}</p>
+          </div>
+          <span class="text-sm font-semibold text-blue-600 flex-shrink-0">${s.average_marks != null ? Number(s.average_marks).toFixed(1) : s.cgpa != null ? s.cgpa : '—'}</span>
+        </a>
+      `).join('') : '<p class="text-center text-gray-400 text-sm py-4">No data available</p>';
+
+      // Recent results
+      const recent = data.recent_results || data.recentResults || [];
+      document.getElementById('recentResults').innerHTML = recent.length > 0 ? recent.slice(0, 10).map(r => `
+        <tr class="border-b border-gray-50 hover:bg-gray-50 transition cursor-pointer" onclick="window.location='student-detail.html?id=${r.student_id}'">
+          <td class="px-6 py-3 text-sm font-medium text-gray-800">${r.student_name || r.full_name || '—'}</td>
+          <td class="px-6 py-3 text-sm text-gray-600">${r.subject_name || r.subject || '—'}</td>
+          <td class="px-6 py-3 text-sm text-gray-700">${r.marks_obtained ?? r.marks ?? '—'}${r.max_marks ? ' / ' + r.max_marks : ''}</td>
+          <td class="px-6 py-3">${gradeBadge(r.grade)}</td>
+          <td class="px-6 py-3"><span class="px-2 py-0.5 text-xs font-medium rounded-full ${r.status === 'pass' || r.status === 'Pass' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">${r.status || '—'}</span></td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" class="px-6 py-12 text-center text-gray-400">No recent results</td></tr>';
+
+    } catch(e) {
+      document.getElementById('kpiCards').innerHTML = `<div class="col-span-5 p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm">Failed to load dashboard data: ${e.message}</div>`;
+    }
+  });
+</script>
+</body>
+</html>

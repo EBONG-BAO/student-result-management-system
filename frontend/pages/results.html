@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Results - SRMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+<aside class="fixed inset-y-0 left-0 w-64 bg-gray-900 text-white flex flex-col z-50">
+  <div class="p-4 border-b border-gray-700"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/></svg></div><div><h1 class="text-sm font-bold text-white leading-tight">SRMS</h1><p class="text-xs text-gray-400 leading-tight">Result Management</p></div></div></div>
+  <nav class="flex-1 p-3 space-y-0.5 overflow-y-auto">
+    <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Dashboard</a>
+    <a href="students.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>Students</a>
+    <a href="student-add.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>Register Student</a>
+    <a href="colleges.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>Colleges</a>
+    <a href="programs.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>Programs</a>
+    <a href="subjects.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>Subjects</a>
+    <a href="teachers.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Teachers</a>
+    <a href="results-entry.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>Results Entry</a>
+    <a href="results.html" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-blue-700 text-white text-sm font-medium"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>View Results</a>
+    <a href="reports.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>Reports</a>
+    <a href="settings.html" id="settingsLink" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Settings</a>
+  </nav>
+  <div class="p-3 border-t border-gray-700"><button onclick="logout()" class="w-full text-left text-sm text-gray-400 hover:text-white transition flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-800"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>Sign Out</button></div>
+</aside>
+
+<div class="ml-64 min-h-screen bg-gray-50">
+  <header class="bg-white shadow-sm px-6 py-4 flex items-center justify-between sticky top-0 z-40">
+    <h2 class="text-xl font-semibold text-gray-800">View Results</h2>
+    <div class="flex items-center gap-3">
+      <button onclick="exportCSV()" class="px-3 py-1.5 border border-gray-300 text-gray-600 rounded-lg text-sm hover:bg-gray-50 transition flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        Export CSV
+      </button>
+      <span class="text-sm font-medium text-gray-700" id="userDisplay"></span>
+      <div class="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold" id="userAvatar">U</div>
+    </div>
+  </header>
+
+  <main class="p-6 space-y-4">
+    <!-- Filters -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+      <div class="flex flex-wrap gap-3 items-end">
+        <div>
+          <label class="block text-xs font-medium text-gray-500 mb-1">Search Student</label>
+          <div class="relative">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" id="studentSearch" placeholder="Name or enrollment..." class="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-52"/>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-500 mb-1">Subject</label>
+          <select id="subjectFilter" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white w-48">
+            <option value="">All Subjects</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-500 mb-1">Academic Year</label>
+          <input type="text" id="yearFilter" placeholder="2023-24" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-32"/>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-500 mb-1">Semester</label>
+          <select id="semesterFilter" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+            <option value="">All</option>
+            <option value="1">Sem 1</option><option value="2">Sem 2</option>
+            <option value="3">Sem 3</option><option value="4">Sem 4</option>
+            <option value="5">Sem 5</option><option value="6">Sem 6</option>
+            <option value="7">Sem 7</option><option value="8">Sem 8</option>
+          </select>
+        </div>
+        <button onclick="loadResults()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition">Search</button>
+        <button onclick="clearFilters()" class="px-4 py-2 border border-gray-300 text-gray-600 hover:bg-gray-50 rounded-lg text-sm font-medium transition">Clear</button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead>
+            <tr class="border-b border-gray-100 bg-gray-50">
+              <th class="text-left text-xs font-semibold text-gray-500 uppercase tracking-wide px-5 py-3">Student</th>
+              <th class="text-left text-xs font-semibold text-gray-500 uppercase tracking-wide px-5 py-3">Enrollment</th>
+              <th class="text-left text-xs font-semibold text-gray-500 uppercase tracking-wide px-5 py-3">Subject</th>
+              <th class="text-left text-xs font-semibold text-gray-500 uppercase tracking-wide px-5 py-3">Sem</th>
+              <th class="text-left text-xs font-semibold text-gray-500 uppercase tracking-wide px-5 py-3">Academic Year</th>
+              <th class="text-left text-xs font-semibold text-gray-500 uppercase tracking-wide px-5 py-3">Marks / Max</th>
+              <th class="text-left text-xs font-semibold text-gray-500 uppercase tracking-wide px-5 py-3">Grade</th>
+              <th class="text-left text-xs font-semibold text-gray-500 uppercase tracking-wide px-5 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTable">
+            <tr><td colspan="8" class="px-6 py-12 text-center text-gray-400">Use the filters above to search results</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="px-5 py-3 border-t border-gray-100">
+        <p class="text-sm text-gray-500" id="resultCount"></p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+<script>
+  const API_BASE = 'http://localhost:3000/api';
+  let allResults = [], searchTimer = null;
+
+  function getToken() { return localStorage.getItem('srms_token'); }
+  function getUser() { return JSON.parse(localStorage.getItem('srms_user') || 'null'); }
+  function logout() { localStorage.removeItem('srms_token'); localStorage.removeItem('srms_user'); window.location.href = 'login.html'; }
+
+  function showToast(msg, type='success') {
+    const t = document.createElement('div');
+    t.className = `px-5 py-3 rounded-lg text-white text-sm shadow-lg ${type==='error'?'bg-red-500':'bg-green-500'}`;
+    t.textContent = msg;
+    document.getElementById('toastContainer').appendChild(t);
+    setTimeout(() => t.remove(), 3000);
+  }
+
+  async function apiGet(path) {
+    const token = getToken();
+    const res = await fetch(API_BASE + path, { headers: { 'Authorization': 'Bearer ' + token } });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Request failed');
+    return json.data !== undefined ? json.data : json;
+  }
+
+  function gradeBadge(grade) {
+    const m = { 'A+':'bg-green-100 text-green-800','A':'bg-green-100 text-green-800','B':'bg-blue-100 text-blue-800','C':'bg-yellow-100 text-yellow-800','D':'bg-orange-100 text-orange-800','F':'bg-red-100 text-red-800' };
+    return `<span class="px-2 py-0.5 text-xs font-medium rounded-full ${m[grade]||'bg-gray-100 text-gray-700'}">${grade||'—'}</span>`;
+  }
+
+  async function loadResults() {
+    const student = document.getElementById('studentSearch').value.trim();
+    const subjectId = document.getElementById('subjectFilter').value;
+    const year = document.getElementById('yearFilter').value.trim();
+    const semester = document.getElementById('semesterFilter').value;
+    const tbody = document.getElementById('resultsTable');
+    tbody.innerHTML = '<tr><td colspan="8" class="px-6 py-12 text-center"><div class="flex items-center justify-center"><div class="w-6 h-6 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div></div></td></tr>';
+
+    try {
+      // Build query based on available filters
+      let data;
+      if (subjectId) {
+        data = await apiGet('/results/subject/' + subjectId);
+      } else {
+        // Try to search by student if provided
+        if (student) {
+          const sd = await apiGet('/students?search=' + encodeURIComponent(student) + '&limit=10');
+          const students = sd.students || sd.items || (Array.isArray(sd) ? sd : []);
+          if (students.length > 0) {
+            // Load results for first matching student
+            const rd = await apiGet('/results/student/' + students[0].id);
+            data = rd;
+          } else {
+            allResults = [];
+            tbody.innerHTML = '<tr><td colspan="8" class="px-6 py-12 text-center text-gray-400">No students found matching that search</td></tr>';
+            return;
+          }
+        } else {
+          // No specific filters — show empty with hint
+          tbody.innerHTML = '<tr><td colspan="8" class="px-6 py-12 text-center text-gray-400">Please enter a student name/enrollment or select a subject to search results</td></tr>';
+          return;
+        }
+      }
+
+      allResults = data.results || data.items || (Array.isArray(data) ? data : []);
+
+      // Client-side filter by semester and year
+      let filtered = allResults;
+      if (semester) filtered = filtered.filter(r => String(r.semester) === String(semester));
+      if (year) filtered = filtered.filter(r => r.academic_year === year);
+
+      document.getElementById('resultCount').textContent = `${filtered.length} result(s) found`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="px-6 py-12 text-center text-gray-400">No results found</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr class="border-b border-gray-50 hover:bg-gray-50 transition cursor-pointer" onclick="window.location='student-detail.html?id=${r.student_id}'">
+          <td class="px-5 py-3 text-sm font-medium text-gray-800">${r.student_name || r.full_name || '—'}</td>
+          <td class="px-5 py-3 text-sm font-mono text-blue-600">${r.enrollment_no || r.enrollment || '—'}</td>
+          <td class="px-5 py-3 text-sm text-gray-600">${r.subject_name || r.subject || '—'}</td>
+          <td class="px-5 py-3 text-sm text-gray-600">${r.semester || '—'}</td>
+          <td class="px-5 py-3 text-sm text-gray-600">${r.academic_year || '—'}</td>
+          <td class="px-5 py-3 text-sm text-gray-700 font-medium">${r.marks_obtained ?? r.marks ?? '—'} / ${r.max_marks || 100}</td>
+          <td class="px-5 py-3">${gradeBadge(r.grade)}</td>
+          <td class="px-5 py-3"><span class="px-2 py-0.5 text-xs font-medium rounded-full ${(r.status||'').toLowerCase()==='pass'?'bg-green-100 text-green-800':'bg-red-100 text-red-800'}">${r.status||'—'}</span></td>
+        </tr>
+      `).join('');
+    } catch(e) {
+      tbody.innerHTML = `<tr><td colspan="8" class="px-6 py-8 text-center text-red-500">Error: ${e.message}</td></tr>`;
+    }
+  }
+
+  function clearFilters() {
+    document.getElementById('studentSearch').value = '';
+    document.getElementById('subjectFilter').value = '';
+    document.getElementById('yearFilter').value = '';
+    document.getElementById('semesterFilter').value = '';
+    document.getElementById('resultsTable').innerHTML = '<tr><td colspan="8" class="px-6 py-12 text-center text-gray-400">Use filters to search results</td></tr>';
+    document.getElementById('resultCount').textContent = '';
+    allResults = [];
+  }
+
+  function exportCSV() {
+    if (allResults.length === 0) { showToast('No results to export', 'error'); return; }
+    const headers = ['Student','Enrollment','Subject','Semester','Academic Year','Marks','Max Marks','Grade','Status'];
+    let csv = headers.join(',') + '\n';
+    allResults.forEach(r => {
+      csv += [r.student_name||'', r.enrollment_no||'', r.subject_name||'', r.semester||'', r.academic_year||'', r.marks_obtained||'', r.max_marks||'', r.grade||'', r.status||''].map(v => '"'+v+'"').join(',') + '\n';
+    });
+    const blob = new Blob([csv], {type:'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href=url; a.download='results.csv'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    if (!getToken()) { window.location.href = 'login.html'; return; }
+    const user = getUser();
+    document.getElementById('userDisplay').textContent = user?.full_name || user?.username || 'User';
+    document.getElementById('userAvatar').textContent = (user?.full_name || user?.username || 'U')[0].toUpperCase();
+    if (user?.role !== 'admin') { const sl = document.getElementById('settingsLink'); if (sl) sl.style.display = 'none'; }
+
+    // Load subjects for filter
+    try {
+      const sd = await apiGet('/subjects');
+      const subjects = sd.subjects || sd.items || (Array.isArray(sd) ? sd : []);
+      const sf = document.getElementById('subjectFilter');
+      subjects.forEach(s => { const o = document.createElement('option'); o.value = s.id; o.textContent = s.name + (s.code ? ' (' + s.code + ')' : ''); sf.appendChild(o); });
+    } catch(e) { console.warn('Could not load subjects', e); }
+
+    document.getElementById('studentSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') loadResults(); });
+  });
+</script>
+</body>
+</html>

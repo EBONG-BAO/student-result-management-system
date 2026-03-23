@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - SRMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      aside, header, .no-print { display: none !important; }
+      .ml-64 { margin-left: 0 !important; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+<aside class="fixed inset-y-0 left-0 w-64 bg-gray-900 text-white flex flex-col z-50 no-print">
+  <div class="p-4 border-b border-gray-700"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/></svg></div><div><h1 class="text-sm font-bold text-white leading-tight">SRMS</h1><p class="text-xs text-gray-400 leading-tight">Result Management</p></div></div></div>
+  <nav class="flex-1 p-3 space-y-0.5 overflow-y-auto">
+    <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Dashboard</a>
+    <a href="students.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>Students</a>
+    <a href="student-add.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>Register Student</a>
+    <a href="colleges.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>Colleges</a>
+    <a href="programs.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>Programs</a>
+    <a href="subjects.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>Subjects</a>
+    <a href="teachers.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Teachers</a>
+    <a href="results-entry.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>Results Entry</a>
+    <a href="results.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>View Results</a>
+    <a href="reports.html" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-blue-700 text-white text-sm font-medium"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>Reports</a>
+    <a href="settings.html" id="settingsLink" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white text-sm font-medium transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Settings</a>
+  </nav>
+  <div class="p-3 border-t border-gray-700"><button onclick="logout()" class="w-full text-left text-sm text-gray-400 hover:text-white transition flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-800"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>Sign Out</button></div>
+</aside>
+
+<div class="ml-64 min-h-screen bg-gray-50">
+  <header class="bg-white shadow-sm px-6 py-4 flex items-center justify-between sticky top-0 z-40 no-print">
+    <h2 class="text-xl font-semibold text-gray-800">Reports</h2>
+    <div class="flex items-center gap-3">
+      <span class="text-sm font-medium text-gray-700" id="userDisplay"></span>
+      <div class="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold" id="userAvatar">U</div>
+    </div>
+  </header>
+
+  <main class="p-6 space-y-6">
+
+    <!-- Report 1: Student Transcript -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-100">
+        <h3 class="text-base font-semibold text-gray-800">Student Transcript</h3>
+        <p class="text-sm text-gray-500 mt-0.5">View complete academic transcript for a student</p>
+      </div>
+      <div class="p-6">
+        <div class="flex flex-wrap gap-3 items-end">
+          <div>
+            <label class="block text-xs font-medium text-gray-500 mb-1">Search Student (name or enrollment)</label>
+            <div class="relative">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input type="text" id="transcriptSearch" placeholder="Student name or enrollment..." class="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-72"/>
+            </div>
+          </div>
+          <button onclick="searchTranscriptStudent()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition">Search</button>
+        </div>
+        <div id="transcriptStudentResults" class="mt-4 hidden"></div>
+      </div>
+    </div>
+
+    <!-- Report 2: Class Result Sheet -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-100">
+        <h3 class="text-base font-semibold text-gray-800">Class Result Sheet</h3>
+        <p class="text-sm text-gray-500 mt-0.5">View marksheet with ranking for a subject</p>
+      </div>
+      <div class="p-6">
+        <div class="flex flex-wrap gap-3 items-end">
+          <div>
+            <label class="block text-xs font-medium text-gray-500 mb-1">Subject</label>
+            <select id="classSubjectSelect" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white w-56">
+              <option value="">Select subject</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 mb-1">Academic Year</label>
+            <input type="text" id="classYear" placeholder="2023-24" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-32"/>
+          </div>
+          <button onclick="generateClassReport()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition">Generate</button>
+          <button onclick="window.print()" class="px-4 py-2 border border-gray-300 text-gray-600 hover:bg-gray-50 rounded-lg text-sm font-medium transition flex items-center gap-1.5 no-print">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Print
+          </button>
+        </div>
+        <div id="classReportResult" class="mt-4"></div>
+      </div>
+    </div>
+
+    <!-- Report 3: Program Summary -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-100">
+        <h3 class="text-base font-semibold text-gray-800">Program Summary</h3>
+        <p class="text-sm text-gray-500 mt-0.5">Aggregate statistics for a program and semester</p>
+      </div>
+      <div class="p-6">
+        <div class="flex flex-wrap gap-3 items-end">
+          <div>
+            <label class="block text-xs font-medium text-gray-500 mb-1">Program</label>
+            <select id="progSummarySelect" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white w-52">
+              <option value="">Select program</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 mb-1">Semester</label>
+            <select id="progSummarySem" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+              <option value="">All Semesters</option>
+              <option value="1">Sem 1</option><option value="2">Sem 2</option>
+              <option value="3">Sem 3</option><option value="4">Sem 4</option>
+              <option value="5">Sem 5</option><option value="6">Sem 6</option>
+              <option value="7">Sem 7</option><option value="8">Sem 8</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 mb-1">Academic Year</label>
+            <input type="text" id="progSummaryYear" placeholder="2023-24" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-32"/>
+          </div>
+          <button onclick="generateProgramSummary()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition">Generate</button>
+          <button onclick="window.print()" class="px-4 py-2 border border-gray-300 text-gray-600 hover:bg-gray-50 rounded-lg text-sm font-medium transition flex items-center gap-1.5 no-print">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Print
+          </button>
+        </div>
+        <div id="progSummaryResult" class="mt-4"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+<script>
+  const API_BASE = 'http://localhost:3000/api';
+
+  function getToken() { return localStorage.getItem('srms_token'); }
+  function getUser() { return JSON.parse(localStorage.getItem('srms_user') || 'null'); }
+  function logout() { localStorage.removeItem('srms_token'); localStorage.removeItem('srms_user'); window.location.href = 'login.html'; }
+
+  function showToast(msg, type='success') {
+    const t = document.createElement('div');
+    t.className = `px-5 py-3 rounded-lg text-white text-sm shadow-lg ${type==='error'?'bg-red-500':'bg-green-500'}`;
+    t.textContent = msg;
+    document.getElementById('toastContainer').appendChild(t);
+    setTimeout(() => t.remove(), 3000);
+  }
+
+  async function apiGet(path) {
+    const token = getToken();
+    const res = await fetch(API_BASE + path, { headers: { 'Authorization': 'Bearer ' + token } });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Request failed');
+    return json.data !== undefined ? json.data : json;
+  }
+
+  async function searchTranscriptStudent() {
+    const q = document.getElementById('transcriptSearch').value.trim();
+    const container = document.getElementById('transcriptStudentResults');
+    if (!q) { showToast('Enter a name or enrollment number', 'error'); return; }
+    container.innerHTML = '<div class="flex items-center gap-2 text-gray-400 text-sm"><div class="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>Searching...</div>';
+    container.classList.remove('hidden');
+    try {
+      const data = await apiGet('/students?search=' + encodeURIComponent(q) + '&limit=10');
+      const students = data.students || data.items || (Array.isArray(data) ? data : []);
+      if (students.length === 0) {
+        container.innerHTML = '<p class="text-gray-400 text-sm">No students found</p>';
+        return;
+      }
+      container.innerHTML = '<div class="space-y-2">' + students.map(s => `
+        <div class="flex items-center justify-between p-3 border border-gray-100 rounded-lg hover:bg-gray-50">
+          <div>
+            <p class="text-sm font-medium text-gray-800">${s.full_name || '—'}</p>
+            <p class="text-xs text-gray-400">${s.enrollment_no || ''} &bull; ${s.program_name || ''}</p>
+          </div>
+          <a href="student-detail.html?id=${s.id}" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium transition">View Transcript</a>
+        </div>
+      `).join('') + '</div>';
+    } catch(e) {
+      container.innerHTML = `<p class="text-red-500 text-sm">Error: ${e.message}</p>`;
+    }
+  }
+
+  async function generateClassReport() {
+    const subjectId = document.getElementById('classSubjectSelect').value;
+    const year = document.getElementById('classYear').value.trim();
+    const container = document.getElementById('classReportResult');
+    if (!subjectId) { showToast('Please select a subject', 'error'); return; }
+    container.innerHTML = '<div class="flex items-center gap-2 text-gray-400 text-sm"><div class="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>Generating...</div>';
+    try {
+      let results = [];
+      try {
+        const data = await apiGet('/reports/class/' + subjectId + (year ? '?year=' + encodeURIComponent(year) : ''));
+        results = data.results || data.items || (Array.isArray(data) ? data : []);
+      } catch {
+        const data = await apiGet('/results/subject/' + subjectId);
+        results = data.results || data.items || (Array.isArray(data) ? data : []);
+        if (year) results = results.filter(r => r.academic_year === year);
+      }
+
+      if (results.length === 0) { container.innerHTML = '<p class="text-gray-400 text-sm">No results found</p>'; return; }
+
+      // Sort by marks descending for ranking
+      results = results.sort((a, b) => (b.marks_obtained || b.marks || 0) - (a.marks_obtained || a.marks || 0));
+      const passCount = results.filter(r => (r.status||'').toLowerCase() === 'pass').length;
+
+      container.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead><tr class="border-b border-gray-100 bg-gray-50">
+              <th class="text-left text-xs font-semibold text-gray-500 px-4 py-2">Rank</th>
+              <th class="text-left text-xs font-semibold text-gray-500 px-4 py-2">Student</th>
+              <th class="text-left text-xs font-semibold text-gray-500 px-4 py-2">Enrollment</th>
+              <th class="text-left text-xs font-semibold text-gray-500 px-4 py-2">Marks</th>
+              <th class="text-left text-xs font-semibold text-gray-500 px-4 py-2">Grade</th>
+              <th class="text-left text-xs font-semibold text-gray-500 px-4 py-2">Status</th>
+            </tr></thead>
+            <tbody>${results.map((r,i) => `<tr class="border-b border-gray-50 hover:bg-gray-50">
+              <td class="px-4 py-2 text-sm font-bold ${i<3?'text-blue-600':''}">${i+1}</td>
+              <td class="px-4 py-2 text-sm font-medium text-gray-800">${r.student_name||r.full_name||'—'}</td>
+              <td class="px-4 py-2 text-sm font-mono text-blue-600">${r.enrollment_no||r.enrollment||'—'}</td>
+              <td class="px-4 py-2 text-sm">${r.marks_obtained??r.marks??'—'} / ${r.max_marks||100}</td>
+              <td class="px-4 py-2"><span class="px-2 py-0.5 text-xs font-medium rounded-full bg-blue-100 text-blue-800">${r.grade||'—'}</span></td>
+              <td class="px-4 py-2"><span class="px-2 py-0.5 text-xs font-medium rounded-full ${(r.status||'').toLowerCase()==='pass'?'bg-green-100 text-green-800':'bg-red-100 text-red-800'}">${r.status||'—'}</span></td>
+            </tr>`).join('')}</tbody>
+          </table>
+          <div class="mt-3 p-3 bg-blue-50 rounded-lg flex gap-6 text-sm">
+            <span><strong>Total:</strong> ${results.length}</span>
+            <span><strong>Pass:</strong> ${passCount}</span>
+            <span><strong>Fail:</strong> ${results.length - passCount}</span>
+            <span><strong>Pass Rate:</strong> ${Math.round(passCount/results.length*100)}%</span>
+          </div>
+        </div>
+      `;
+    } catch(e) {
+      container.innerHTML = `<p class="text-red-500 text-sm">Error: ${e.message}</p>`;
+    }
+  }
+
+  async function generateProgramSummary() {
+    const programId = document.getElementById('progSummarySelect').value;
+    const sem = document.getElementById('progSummarySem').value;
+    const year = document.getElementById('progSummaryYear').value.trim();
+    const container = document.getElementById('progSummaryResult');
+    if (!programId) { showToast('Please select a program', 'error'); return; }
+    container.innerHTML = '<div class="flex items-center gap-2 text-gray-400 text-sm"><div class="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>Generating...</div>';
+    try {
+      let data;
+      try {
+        const params = new URLSearchParams();
+        if (sem) params.set('semester', sem);
+        if (year) params.set('year', year);
+        data = await apiGet('/reports/program/' + programId + '?' + params);
+      } catch(e2) {
+        // Fallback: get students for program
+        const sd = await apiGet('/students?program_id=' + programId + '&limit=200');
+        const students = sd.students || sd.items || (Array.isArray(sd) ? sd : []);
+        data = { total_students: students.length, programs: programId };
+      }
+
+      const stats = data.stats || data;
+      container.innerHTML = `
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-blue-50 rounded-xl p-4 text-center">
+            <p class="text-2xl font-bold text-blue-600">${stats.total_students ?? stats.students ?? '—'}</p>
+            <p class="text-xs text-gray-500 mt-1">Total Students</p>
+          </div>
+          <div class="bg-green-50 rounded-xl p-4 text-center">
+            <p class="text-2xl font-bold text-green-600">${stats.pass_count ?? stats.passed ?? '—'}</p>
+            <p class="text-xs text-gray-500 mt-1">Passed</p>
+          </div>
+          <div class="bg-yellow-50 rounded-xl p-4 text-center">
+            <p class="text-2xl font-bold text-yellow-600">${stats.average_marks != null ? Number(stats.average_marks).toFixed(1) : '—'}</p>
+            <p class="text-xs text-gray-500 mt-1">Average Marks</p>
+          </div>
+          <div class="bg-teal-50 rounded-xl p-4 text-center">
+            <p class="text-2xl font-bold text-teal-600">${stats.pass_rate != null ? Math.round(stats.pass_rate) + '%' : '—'}</p>
+            <p class="text-xs text-gray-500 mt-1">Pass Rate</p>
+          </div>
+        </div>
+        ${stats.highest_marks != null || stats.lowest_marks != null ? `
+          <div class="mt-4 grid grid-cols-2 gap-4">
+            <div class="p-3 border border-gray-100 rounded-lg"><p class="text-xs text-gray-400">Highest Marks</p><p class="text-lg font-bold text-gray-800 mt-1">${stats.highest_marks ?? '—'}</p></div>
+            <div class="p-3 border border-gray-100 rounded-lg"><p class="text-xs text-gray-400">Lowest Marks</p><p class="text-lg font-bold text-gray-800 mt-1">${stats.lowest_marks ?? '—'}</p></div>
+          </div>
+        ` : ''}
+      `;
+    } catch(e) {
+      container.innerHTML = `<p class="text-red-500 text-sm">Error: ${e.message}</p>`;
+    }
+  }
+
+  document.getElementById('transcriptSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') searchTranscriptStudent(); });
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    if (!getToken()) { window.location.href = 'login.html'; return; }
+    const user = getUser();
+    document.getElementById('userDisplay').textContent = user?.full_name || user?.username || 'User';
+    document.getElementById('userAvatar').textContent = (user?.full_name || user?.username || 'U')[0].toUpperCase();
+    if (user?.role !== 'admin') { const sl = document.getElementById('settingsLink'); if (sl) sl.style.display = 'none'; }
+
+    try {
+      const sd = await apiGet('/subjects');
+      const subjects = sd.subjects || sd.items || (Array.isArray(sd) ? sd : []);
+      const cs = document.getElementById('classSubjectSelect');
+      subjects.forEach(s => { const o = document.createElement('option'); o.value = s.id; o.textContent = s.name + (s.code ? ' (' + s.code + ')' : ''); cs.appendChild(o); });
+    } catch(e) { console.warn('Could not load subjects', e); }
+
+    try {
+      const pd = await apiGet('/programs');
+      const programs = pd.programs || pd.items || (Array.isArray(pd) ? pd : []);
+      const ps = document.getElementById('progSummarySelect');
+      programs.forEach(p => { const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; ps.appendChild(o); });
+    } catch(e) { console.warn('Could not load programs', e); }
+  });
+</script>
+</body>
+</html>
